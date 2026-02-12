@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Invite 💘</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    width: 450px;
+    height: 500px;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 20px;
+}
+
+img {
+    width: 220px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: none; /* Stop resizing animations */
+    width: 100px;    /* Fixed width */
+    height: 45px;    /* Fixed height */
+    text-align: center;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    bottom: 20px;
+    left: 30%;
+}
+
+#noBtn {
+    background-color: #6c757d;
+    color: white;
+    bottom: 20px;
+    right: 30%;
+}
+
+.celebration {
+    font-size: 26px;
+    color: #28a745;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="mainBox">
+    <h1>
+        Roses are red, violets are blue…<br>
+        I was wondering if you’d be my Valentine too? ❤️<br><br>
+        Dinner, laughs, and maybe dessert on me?
+    </h1>
+
+    <img src="intro.gif" alt="Intro GIF">
+
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let container = document.getElementById("mainBox");
+
+// YES grows faster now
+let scale = 1;
+setInterval(() => {
+    scale += 0.15; // increased growth speed
+    yesBtn.style.transform = `scale(${scale})`;
+}, 300); // faster interval
+
+// NO moves inside container only (fixed size)
+noBtn.addEventListener("mouseover", function() {
+    let containerWidth = container.clientWidth;
+    let containerHeight = container.clientHeight;
+
+    let btnWidth = noBtn.offsetWidth;
+    let btnHeight = noBtn.offsetHeight;
+
+    let padding = 10; // keep some margin
+
+    let x = Math.random() * (containerWidth - btnWidth - 2*padding) + padding;
+    let y = Math.random() * (containerHeight - btnHeight - 2*padding) + padding;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES clicked → celebration
+yesBtn.addEventListener("click", function() {
+    container.innerHTML = `
+        <div class="celebration">
+            SHE SAID YES!!! 🎉💘<br><br>
+            I WAS STRESSED FOR NOTHING 😭<br><br>
+            <img src="celebration.gif" width="250">
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
